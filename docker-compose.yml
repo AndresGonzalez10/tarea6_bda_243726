@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: fittrack-db
+    environment:
+      POSTGRES_DB: fittrack_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password_maestro
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d # Ejecuta tus SQL automáticamente al iniciar
+
+  app:
+    build: .
+    container_name: fittrack-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: "postgresql://app_user:gym_password_123@db:5432/fittrack_db"
