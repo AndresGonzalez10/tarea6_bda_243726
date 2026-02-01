@@ -14,7 +14,7 @@ CREATE TABLE socios (
     estado VARCHAR(20) DEFAULT 'activo'
 );
 
--- 3. Suscripciones (Faltaba en tu esquema)
+-- 3. Suscripciones 
 CREATE TABLE suscripciones (
     id SERIAL PRIMARY KEY,
     socio_id INTEGER REFERENCES socios(id) ON DELETE CASCADE,
